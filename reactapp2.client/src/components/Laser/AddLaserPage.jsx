@@ -1,4 +1,4 @@
-
+import { useEffect } from "react";
 import {
     Box,
     TextField,
@@ -28,7 +28,25 @@ export default function AddLaserPage() {
         removeLaserMode,
         hasErrors,
         setErrors,
+        setFormData,
     } = LaserHandler();
+
+
+
+    useEffect(() => {
+        setFormData({
+            laserName: "",
+            spotNumber: "",
+            weight: "",
+            operatingTemperature: "",
+            storageTemperature: "",
+            power: "",
+            laserModes: [
+                { modeInfo: "", modePRI: "", modePulseDuration: "", scanPeriod: "" }
+            ]
+        });
+    }, [setFormData]);
+
 
     const navigate = useNavigate();
 
@@ -61,6 +79,7 @@ export default function AddLaserPage() {
             if (response.ok) {
                 console.log("sending data:", payload);
                 console.log("Laser saved!");
+                
                 navigate("/showlaser");
             } else {
                 console.error("Unexpected error:", response.statusText);

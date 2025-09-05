@@ -38,8 +38,8 @@ const AddPlatformPage = () => {
 
         const payload = {
             platformName: formData.platformName,
-            platformType: parseInt(formData.platformType, 10),  
-            platformCategory: parseInt(formData.platformCategory, 10), 
+            platformType: formData.platformType ? Number(formData.platformType) : null,
+            platformCategory: formData.platformCategory ? Number(formData.platformCategory) : null,
             remarks: formData.remarks,
             dateCreated: formData.dateCreated,
             dateLastUpdated: formData.dateLastUpdated,

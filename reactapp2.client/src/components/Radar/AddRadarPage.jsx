@@ -1,4 +1,4 @@
-
+import { useEffect } from "react";
 import {
     Box,
     TextField,
@@ -30,11 +30,26 @@ export default function AddRadarPage() {
             uniqueErrors,
             setUniqueErrors,
             handleNameBlur,
-            handleSpotNoBlur
+            handleSpotNoBlur,
+            setFormData,
     } = RadarHandlers();
+
+
     const navigate = useNavigate();
 
-    
+    useEffect(() => {
+        setFormData({
+            notation: "",
+            emitterName: "",
+            spotNo: "",
+            function: "",
+            description: "",
+            numOfModes: 0,
+            modes: [
+                { modeName: "", rfLimits: "", priLimits: "", pdLimits: "", scanLimits: "" },
+            ]
+        });
+    }, [setFormData]);
     
 
     const handleSubmit = async (e) => {

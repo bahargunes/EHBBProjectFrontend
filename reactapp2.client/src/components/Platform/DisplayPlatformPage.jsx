@@ -38,7 +38,7 @@ const DisplayPlatformPage = () => {
         7: [29, 30, 31],
         8: [29, 30, 31],
         9: [29, 30, 31],
-        10: ["Uzay"]
+        10: []
     };
 
     useEffect(() => {

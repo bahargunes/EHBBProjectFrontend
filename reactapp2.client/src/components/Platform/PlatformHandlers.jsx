@@ -5,8 +5,8 @@ import { validate } from "./ValidatePlatform";
 
 const initialFormData = {
     platformName: "",
-    platformType: "",
-    platformCategory: "",
+    platformType: null,
+    platformCategory: null,
     remarks: "",
     dateCreated: new Date().toISOString(),
     dateLastUpdated: new Date().toISOString(),
@@ -26,12 +26,19 @@ export function PlatformHandlers(initialData = initialFormData) {
     const [errors, setErrors] = useState({});
 
     const handleChange = (e) => {
-        const updatedFormData = { ...formData, [e.target.name]: e.target.value };
+        let value = e.target.value;
+
+        if (["platformType", "platformCategory"].includes(e.target.name)) {
+            value = Number(value); // cast to number immediately
+        }
+
+        const updatedFormData = { ...formData, [e.target.name]: value };
         setFormData(updatedFormData);
 
         const validationErrors = validate(updatedFormData);
         setErrors(validationErrors);
-    }
+    };
+
 
     const hasErrors = () => {
         return Object.values(errors).some(err => err && err.toString().trim() !== "");
@@ -44,7 +51,7 @@ export function PlatformHandlers(initialData = initialFormData) {
         7: [29, 30, 31],
         8: [29, 30, 31],
         9: [29, 30, 31],
-        10: ["Uzay"]
+        10: []
     };
     
 

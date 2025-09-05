@@ -68,9 +68,12 @@ const EditPlatformPage = () => {
         setErrors({});
 
         const payload = {
-            ...formData,
-            platformType: Number(formData.platformType),
-            platformCategory: Number(formData.platformCategory),
+            platformName: formData.platformName,
+            platformType: formData.platformType ? Number(formData.platformType) : null,
+            platformCategory: formData.platformCategory ? Number(formData.platformCategory) : null,
+            remarks: formData.remarks,
+            dateCreated: formData.dateCreated,
+            dateLastUpdated: new Date().toISOString(),
             lenght: Number(formData.lenght),
             width: Number(formData.width),
             height: Number(formData.height),
@@ -78,11 +81,13 @@ const EditPlatformPage = () => {
             maxSpeed: Number(formData.maxSpeed),
             minSpeed: Number(formData.minSpeed),
             latitude: Number(formData.latitude),
-            longitude: Number(formData.longitude),
+            longitude: Number(formData.longitude)
         };
 
 
-        console.log("sending data:", payload)
+
+        console.log("id:",id);
+        console.log("sending data:", payload, )
 
         try {
             const response = await fetch(`https://localhost:7073/api/Platforms/${id}`, {
